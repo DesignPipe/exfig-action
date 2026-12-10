@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.1.4] - 2026-12-10
+
+### Other
+
+- **deps**: Update tools, packages and actions 2026-12  by @alexey1312 in [#4](https://github.com/DesignPipe/exfig-action/pull/4)
+
+
 ## [3.1.3] - 2026-04-01
 
 ### Features
