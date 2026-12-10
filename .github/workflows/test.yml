@@ -18,12 +18,12 @@ jobs:
     name: Build & Test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
           cache: 'npm'
 
       - name: Install dependencies
@@ -62,14 +62,14 @@ jobs:
     runs-on: ubuntu-latest
     needs: build-and-test
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Resolve latest version
         id: resolve
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          RESPONSE=$(curl -sL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/alexey1312/exfig/releases/latest")
+          RESPONSE=$(curl -sL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/DesignPipe/exfig/releases/latest")
           VERSION=$(echo "$RESPONSE" | jq -r '.tag_name' 2>/dev/null || echo "")
           if [[ -z "$VERSION" || "$VERSION" == "null" ]]; then
             echo "✗ Failed to resolve latest version"
@@ -99,14 +99,14 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Resolve version
         id: resolve
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          RESPONSE=$(curl -sL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/alexey1312/exfig/releases/latest")
+          RESPONSE=$(curl -sL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/DesignPipe/exfig/releases/latest")
           if command -v jq &>/dev/null; then
             VERSION=$(echo "$RESPONSE" | jq -r '.tag_name' 2>/dev/null || echo "")
           else
@@ -133,7 +133,7 @@ jobs:
             ARCHIVE="exfig-linux-x64.tar.gz"
           fi
 
-          DOWNLOAD_URL="https://github.com/alexey1312/exfig/releases/download/${VERSION}/${ARCHIVE}"
+          DOWNLOAD_URL="https://github.com/DesignPipe/exfig/releases/download/${VERSION}/${ARCHIVE}"
           echo "Downloading ExFig ${VERSION} (${ARCHIVE})..."
           echo "URL: ${DOWNLOAD_URL}"
 
@@ -168,14 +168,14 @@ jobs:
     needs: build-and-test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Resolve version
         id: resolve
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          RESPONSE=$(curl -sL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/alexey1312/exfig/releases/latest")
+          RESPONSE=$(curl -sL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/DesignPipe/exfig/releases/latest")
           VERSION=$(echo "$RESPONSE" | jq -r '.tag_name' 2>/dev/null || echo "")
           if [[ -z "$VERSION" || "$VERSION" == "null" ]]; then
             echo "✗ Failed to resolve latest version"
@@ -185,7 +185,7 @@ jobs:
 
       - name: Check cache
         id: cache-binary
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/exfig
           key: exfig-binary-${{ runner.os }}-${{ steps.resolve.outputs.version }}
@@ -200,7 +200,7 @@ jobs:
           mkdir -p "$INSTALL_DIR"
 
           ARCHIVE="exfig-linux-x64.tar.gz"
-          DOWNLOAD_URL="https://github.com/alexey1312/exfig/releases/download/${VERSION}/${ARCHIVE}"
+          DOWNLOAD_URL="https://github.com/DesignPipe/exfig/releases/download/${VERSION}/${ARCHIVE}"
           echo "Downloading ExFig ${VERSION}..."
           echo "URL: ${DOWNLOAD_URL}"
 
@@ -243,12 +243,12 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
           cache: 'npm'
 
       - name: Install and build
@@ -259,7 +259,7 @@ jobs:
           RUNNER_TEMP: ${{ runner.temp }}
           RUNNER_OS: ${{ runner.os }}
         run: |
-          PKL_VERSION="0.31.1"
+          PKL_VERSION="0.33.1"
           INSTALL_DIR="${RUNNER_TEMP}/exfig"
           mkdir -p "$INSTALL_DIR"
 
@@ -273,7 +273,7 @@ jobs:
           echo "Downloading pkl ${PKL_VERSION} (${PKL_BINARY})..."
           echo "URL: ${URL}"
 
-          curl -sL -o "${INSTALL_DIR}/pkl" "$URL"
+          curl -fsSL --retry 3 --retry-all-errors -o "${INSTALL_DIR}/pkl" "$URL"
           chmod +x "${INSTALL_DIR}/pkl"
           "${INSTALL_DIR}/pkl" --version
           echo "✓ pkl ${PKL_VERSION} installed successfully"

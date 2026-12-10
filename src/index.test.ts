@@ -13,6 +13,8 @@ import {
   getGitHubContext,
   buildSlackPayload,
   getPklBinaryName,
+  getPklVersion,
+  getBinaryCacheKey,
 } from './index';
 import type { ActionInputs, SlackTemplateVars } from './types';
 import * as fs from 'fs';
@@ -1087,5 +1089,34 @@ describe('getPklBinaryName', () => {
 
   it('should return pkl-linux-amd64 for linux regardless of arch', () => {
     expect(getPklBinaryName('linux', 'arm64')).toBe('pkl-linux-amd64');
+  });
+});
+
+describe('getPklVersion', () => {
+  it('uses the current pkl on Apple silicon', () => {
+    expect(getPklVersion('darwin', 'arm64')).toBe('0.33.1');
+  });
+
+  it('uses the last pkl with an Intel macOS binary on Intel macOS', () => {
+    expect(getPklVersion('darwin', 'x64')).toBe('0.32.1');
+  });
+
+  it('uses the current pkl on Linux', () => {
+    expect(getPklVersion('linux', 'x64')).toBe('0.33.1');
+    expect(getPklVersion('linux', 'arm64')).toBe('0.33.1');
+  });
+});
+
+describe('getBinaryCacheKey', () => {
+  it('includes the architecture and the pkl version', () => {
+    expect(getBinaryCacheKey('darwin', 'arm64', 'v3.7.0')).toBe(
+      'exfig-binary-macOS-arm64-v3.7.0-pkl-0.33.1'
+    );
+    expect(getBinaryCacheKey('darwin', 'x64', 'v3.7.0')).toBe(
+      'exfig-binary-macOS-x64-v3.7.0-pkl-0.32.1'
+    );
+    expect(getBinaryCacheKey('linux', 'x64', 'v3.7.0')).toBe(
+      'exfig-binary-Linux-x64-v3.7.0-pkl-0.33.1'
+    );
   });
 });

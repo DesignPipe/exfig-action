@@ -5,14 +5,7 @@
 
 /** Valid ExFig commands */
 export type ExFigCommand =
-  | 'colors'
-  | 'icons'
-  | 'images'
-  | 'typography'
-  | 'batch'
-  | 'fetch'
-  | 'download'
-  | 'lint';
+  'colors' | 'icons' | 'images' | 'typography' | 'batch' | 'fetch' | 'download' | 'lint';
 
 /** Valid lint severity levels */
 export type LintSeverity = 'error' | 'warning' | 'info';
