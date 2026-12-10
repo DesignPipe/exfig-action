@@ -273,7 +273,7 @@ jobs:
           echo "Downloading pkl ${PKL_VERSION} (${PKL_BINARY})..."
           echo "URL: ${URL}"
 
-          curl -sL -o "${INSTALL_DIR}/pkl" "$URL"
+          curl -fsSL --retry 3 --retry-all-errors -o "${INSTALL_DIR}/pkl" "$URL"
           chmod +x "${INSTALL_DIR}/pkl"
           "${INSTALL_DIR}/pkl" --version
           echo "✓ pkl ${PKL_VERSION} installed successfully"
