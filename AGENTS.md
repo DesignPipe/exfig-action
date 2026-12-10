@@ -38,7 +38,7 @@ ExFig Action is a TypeScript-based GitHub Action that exports Figma assets using
 
 ## Development
 
-`./bin/mise` is self-contained bootstrap (no global install needed). It manages Node.js 22 and all tools.
+`./bin/mise` is self-contained bootstrap (no global install needed). It manages Node.js 24 (the same as the action runtime) and all tools.
 
 ```bash
 ./bin/mise run lint         # Format, lint and fix all files
@@ -64,6 +64,8 @@ Single Node.js process executes: validate inputs → resolve version → cache/d
 **Binary naming:** `ExFig` (capital letters), not `exfig`.
 
 **Pkl dependency:** ExFig v2 requires `pkl` CLI (Apple Pkl). Version pinned as `PKL_VERSION` in `src/index.ts` **and** `.github/workflows/test.yml`. Update both when bumping. Both binaries cached together in `installDir`.
+pkl 0.33 has no Intel macOS binary, so `getPklVersion()` returns `PKL_VERSION_MACOS_X64` (0.32.1) on Intel macOS.
+The binary cache key (`getBinaryCacheKey()`) contains the OS, the architecture, the ExFig version and the pkl version.
 
 **ESM gotcha:** `@actions/*` v3+ are ESM-only. Jest needs `jest-resolver.js` (custom resolver) to find them. `tsconfig.json` uses `module: ESNext` + `moduleResolution: bundler` for ncc compatibility.
 

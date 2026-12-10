@@ -7,11 +7,8 @@
 # NO global mise installation required - ./bin/mise is self-contained!
 #
 # To update mise version:
-#   Option 1 (Recommended): bin/mise self-update
-#   Option 2 (Manual regeneration):
-#     1. Install new mise temporarily: curl https://mise.run | sh
-#     2. Regenerate bootstrap: mise generate bootstrap > ./bin/mise
-#     3. Make executable: chmod +x ./bin/mise
+#   1. Regenerate the script: mise generate install-script -w
+#   2. Commit ./bin/mise (the -w flag makes it executable)
 # =============================================================================
 
 [settings]
@@ -33,17 +30,17 @@ enter = "git config core.hooksPath .githooks 2>/dev/null || true"
 # =============================================================================
 
 [tools]
-node = "22"          # Node.js 22 LTS for development (action runs on node20)
+node = "24"          # Node.js 24 LTS, the same as the action runtime (node24)
 python = "3.13"
-git-cliff = "2.12.0"
+git-cliff = "2.14.2"
 
 # --- Git Hooks & Formatting ---
-hk = "1.39.0"     # Git hooks manager
-dprint = "0.53.1" # MD formatting (Rust, fast)
-pkl = "0.31.1"    # Configuration language (for hk.pkl)
+hk = "2.16.0"     # Git hooks manager
+dprint = "0.66.3" # MD formatting (Rust, fast)
+pkl = "0.33.1"    # Configuration language (for hk.pkl)
 
 # --- Linting ---
-actionlint = "1.7.11" # GitHub Actions linting
+actionlint = "1.7.12" # GitHub Actions linting
 yamllint = "1.38.0"   # YAML linting
 
 # =============================================================================

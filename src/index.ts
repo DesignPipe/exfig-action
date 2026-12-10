@@ -42,7 +42,9 @@ const VALID_COMMANDS: readonly ExFigCommand[] = [
 
 const EXFIG_REPO = 'DesignPipe/exfig';
 const EXFIG_BINARY_NAME = 'ExFig'; // Capital letters
-const PKL_VERSION = '0.31.1';
+const PKL_VERSION = '0.33.1';
+// pkl 0.33 has no Intel macOS binary. 0.32.1 is the last release with pkl-macos-amd64.
+const PKL_VERSION_MACOS_X64 = '0.32.1';
 
 /** Commands that support --report for structured JSON output */
 const REPORT_COMMANDS: readonly ExFigCommand[] = [
@@ -169,7 +171,7 @@ async function cacheBinary(
   runnerTemp: string
 ): Promise<boolean> {
   const installDir = getBinaryInstallDir(runnerTemp);
-  const cacheKey = `exfig-binary-${platform === 'darwin' ? 'macOS' : 'Linux'}-${version}-pkl-${PKL_VERSION}`;
+  const cacheKey = getBinaryCacheKey(platform, os.arch(), version);
 
   const cacheHit = await cache.restoreCache([installDir], cacheKey);
   if (cacheHit) {
@@ -257,6 +259,15 @@ async function downloadFile(url: string, destPath: string): Promise<void> {
 // Pkl CLI Installation
 // =============================================================================
 
+export function getPklVersion(platform: Platform, arch: string): string {
+  return platform === 'darwin' && arch !== 'arm64' ? PKL_VERSION_MACOS_X64 : PKL_VERSION;
+}
+
+export function getBinaryCacheKey(platform: Platform, arch: string, version: string): string {
+  const osName = platform === 'darwin' ? 'macOS' : 'Linux';
+  return `exfig-binary-${osName}-${arch}-${version}-pkl-${getPklVersion(platform, arch)}`;
+}
+
 export function getPklBinaryName(platform: Platform, arch: string): string {
   if (platform === 'darwin') {
     return arch === 'arm64' ? 'pkl-macos-aarch64' : 'pkl-macos-amd64';
@@ -269,12 +280,13 @@ async function installPkl(platform: Platform, runnerTemp: string): Promise<void>
   const pklPath = path.join(installDir, 'pkl');
   const arch = os.arch();
   const binaryName = getPklBinaryName(platform, arch);
-  const downloadUrl = `https://github.com/apple/pkl/releases/download/${PKL_VERSION}/${binaryName}`;
+  const pklVersion = getPklVersion(platform, arch);
+  const downloadUrl = `https://github.com/apple/pkl/releases/download/${pklVersion}/${binaryName}`;
 
-  core.info(`Installing pkl ${PKL_VERSION} (${binaryName})...`);
+  core.info(`Installing pkl ${pklVersion} (${binaryName})...`);
   await downloadFile(downloadUrl, pklPath);
   await fs.promises.chmod(pklPath, 0o755);
-  core.info(`pkl ${PKL_VERSION} installed to ${pklPath}`);
+  core.info(`pkl ${pklVersion} installed to ${pklPath}`);
 }
 
 // =============================================================================
@@ -960,7 +972,7 @@ async function run(): Promise<void> {
       await installPkl(platform, context.runnerTemp);
 
       // Save both ExFig and pkl to cache
-      const cacheKey = `exfig-binary-${platform === 'darwin' ? 'macOS' : 'Linux'}-${version}-pkl-${PKL_VERSION}`;
+      const cacheKey = getBinaryCacheKey(platform, os.arch(), version);
       await cache.saveCache([installDir], cacheKey);
     }
 

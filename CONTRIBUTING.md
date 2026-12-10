@@ -8,7 +8,7 @@ cd exfig-action
 npm install
 ```
 
-`./bin/mise` manages Node.js 20 and tools automatically.
+`./bin/mise` manages Node.js 24 and tools automatically.
 
 ## Development
 
