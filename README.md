@@ -72,7 +72,7 @@ jobs:
   export:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: DesignPipe/exfig-action@v2
         with:
@@ -96,7 +96,7 @@ jobs:
   export:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Export colors
         uses: DesignPipe/exfig-action@v2
@@ -183,7 +183,7 @@ jobs:
   export:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: DesignPipe/exfig-action@v2
         with:
