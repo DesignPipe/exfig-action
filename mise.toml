@@ -35,12 +35,13 @@ python = "3.13"
 git-cliff = "2.14.2"
 
 # --- Git Hooks & Formatting ---
-hk = "2.16.0"     # Git hooks manager
-dprint = "0.66.3" # MD formatting (Rust, fast)
-pkl = "0.33.1"    # Configuration language (for hk.pkl)
+hk = "2.18.0"     # Git hooks manager
+dprint = "0.67.1" # MD formatting (Rust, fast)
+pkl = "0.33.2"    # Configuration language (for hk.pkl)
 
 # --- Linting ---
 actionlint = "1.7.12" # GitHub Actions linting
+shellcheck = "0.12.0" # actionlint runs it for shell steps
 yamllint = "1.38.0"   # YAML linting
 
 # =============================================================================

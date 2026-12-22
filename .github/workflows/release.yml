@@ -57,7 +57,7 @@ jobs:
           GITHUB_REPO: ${{ github.repository }}
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@v3.1.0
         with:
           body: ${{ steps.changelog.outputs.content }}
 

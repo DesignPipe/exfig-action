@@ -259,7 +259,7 @@ jobs:
           RUNNER_TEMP: ${{ runner.temp }}
           RUNNER_OS: ${{ runner.os }}
         run: |
-          PKL_VERSION="0.33.1"
+          PKL_VERSION="0.33.2"
           INSTALL_DIR="${RUNNER_TEMP}/exfig"
           mkdir -p "$INSTALL_DIR"
 

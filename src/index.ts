@@ -42,7 +42,7 @@ const VALID_COMMANDS: readonly ExFigCommand[] = [
 
 const EXFIG_REPO = 'DesignPipe/exfig';
 const EXFIG_BINARY_NAME = 'ExFig'; // Capital letters
-const PKL_VERSION = '0.33.1';
+const PKL_VERSION = '0.33.2';
 // pkl 0.33 has no Intel macOS binary. 0.32.1 is the last release with pkl-macos-amd64.
 const PKL_VERSION_MACOS_X64 = '0.32.1';
 
