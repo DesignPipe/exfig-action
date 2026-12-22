@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.1.5] - 2026-12-22
+
+### Other
+
+- **deps**: Update pkl, tools, packages and actions 2026-12-22  by @alexey1312 in [#5](https://github.com/DesignPipe/exfig-action/pull/5)
+
+
 ## [3.1.4] - 2026-12-10
 
 ### Other
