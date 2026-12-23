@@ -10,6 +10,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
   # ============================================================================
   # TypeScript Build & Unit Tests
@@ -17,11 +24,12 @@ jobs:
   build-and-test:
     name: Build & Test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           cache: 'npm'
@@ -60,9 +68,10 @@ jobs:
   test-version-resolution:
     name: Test version resolution
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: build-and-test
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Resolve latest version
         id: resolve
@@ -98,8 +107,9 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Resolve version
         id: resolve
@@ -167,8 +177,9 @@ jobs:
     name: Test binary caching
     needs: build-and-test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Resolve version
         id: resolve
@@ -185,7 +196,7 @@ jobs:
 
       - name: Check cache
         id: cache-binary
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/exfig
           key: exfig-binary-${{ runner.os }}-${{ steps.resolve.outputs.version }}
@@ -242,11 +253,12 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           cache: 'npm'
@@ -265,8 +277,10 @@ jobs:
 
           if [[ "$RUNNER_OS" == "macOS" ]]; then
             PKL_BINARY="pkl-macos-aarch64"
+            PKL_SHA256="7f9856933d5008707f784f799c9cb06cd2b7c9f154b53354b1b8a43a28dcf636"
           else
             PKL_BINARY="pkl-linux-amd64"
+            PKL_SHA256="bbed52ae778a1b403a919e68587862149bdd4b6b6bbb869df4c92aa30bfb2dce"
           fi
 
           URL="https://github.com/apple/pkl/releases/download/${PKL_VERSION}/${PKL_BINARY}"
@@ -274,6 +288,7 @@ jobs:
           echo "URL: ${URL}"
 
           curl -fsSL --retry 3 --retry-all-errors -o "${INSTALL_DIR}/pkl" "$URL"
+          echo "${PKL_SHA256}  ${INSTALL_DIR}/pkl" | shasum -a 256 --check
           chmod +x "${INSTALL_DIR}/pkl"
           "${INSTALL_DIR}/pkl" --version
           echo "✓ pkl ${PKL_VERSION} installed successfully"

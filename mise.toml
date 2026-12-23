@@ -11,8 +11,16 @@
 #   2. Commit ./bin/mise (the -w flag makes it executable)
 # =============================================================================
 
+min_version = "2026.12.15"
+
+# Shared tool list: https://github.com/alexey1312/mise-shared
+# An entry in [tools] replaces the shared entry. mise.lock holds the exact versions.
+include = [
+  "git::https://github.com/alexey1312/mise-shared.git//base.toml?ref=5774cef181cfe02d579358c39d66f554ad65f3d5", # v1.0.0
+]
+
 [settings]
-lockfile = false
+lockfile = true
 experimental = true
 legacy_version_file = false
 
@@ -29,20 +37,17 @@ enter = "git config core.hooksPath .githooks 2>/dev/null || true"
 # Tools
 # =============================================================================
 
+# hk, pkl, dprint and arbitre come from the shared list.
+
 [tools]
 node = "24"          # Node.js 24 LTS, the same as the action runtime (node24)
 python = "3.13"
 git-cliff = "2.14.2"
 
-# --- Git Hooks & Formatting ---
-hk = "2.18.0"     # Git hooks manager
-dprint = "0.67.1" # MD formatting (Rust, fast)
-pkl = "0.33.2"    # Configuration language (for hk.pkl)
-
 # --- Linting ---
-actionlint = "1.7.12" # GitHub Actions linting
-shellcheck = "0.12.0" # actionlint runs it for shell steps
+shellcheck = "0.12.0" # arbitre runs it for shell steps
 yamllint = "1.38.0"   # YAML linting
+uv = "0.14.0"          # mise needs it to install yamllint from the lockfile
 
 # =============================================================================
 # Tasks
